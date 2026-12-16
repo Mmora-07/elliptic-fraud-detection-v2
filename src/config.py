@@ -8,7 +8,8 @@ from pathlib import Path
 
 # Carpeta raíz del proyecto (una arriba de src/)
 BASE_DIR = Path(__file__).resolve().parents[1]
-RAW_DATA_PATH = BASE_DIR / "data" / "raw" / "creditcard.csv"
+# Va comprimido porque el CSV completo es muy grande para GitHub; pandas lo lee igual
+RAW_DATA_PATH = BASE_DIR / "data" / "raw" / "creditcard.csv.gz"
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 MODELS_DIR = BASE_DIR / "models"
 

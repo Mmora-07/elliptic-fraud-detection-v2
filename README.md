@@ -21,7 +21,8 @@ $$\text{error}(\mathbf{x}) = \frac{1}{d}\sum_{i=1}^{d}(x_i - \hat{x}_i)^2$$
 
 Usamos [Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) (ULB, en Kaggle).
 Trae `Time`, `Amount`, las variables anónimas `V1` a `V28` y `Class` (1 = fraude).
-El archivo no está en el repositorio: hay que descargarlo y dejarlo en `data/raw/creditcard.csv`.
+Viene incluido en `data/raw/creditcard.csv.gz` (comprimido por tamaño; pandas lo lee sin descomprimirlo).
+Los datos ya partidos y escalados están en `data/processed/`.
 
 | Conjunto | Compras normales | Fraudes | Para qué sirve |
 |---|---|---|---|
@@ -79,7 +80,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Con `creditcard.csv` en `data/raw/`, se ejecutan en orden:
+Los cuadernos se ejecutan en orden:
 
 1. `notebooks/01_eda_and_preprocessing.ipynb`: explora, parte, escala y guarda los datos.
 2. `notebooks/02_autoencoder_training.ipynb`: entrena el modelo y lo guarda en `models/`.
@@ -95,7 +96,7 @@ python scripts/hyperparameter_search.py   # prueba varias configuraciones
 ## Estructura
 
 ```
-data/            datos originales y procesados (no se suben)
+data/            datos originales (raw) y ya preparados (processed)
 models/          pesos (no se suben) y resultados en JSON
 notebooks/       los tres cuadernos, en orden
 scripts/         comparación de modelos y búsqueda de hiperparámetros

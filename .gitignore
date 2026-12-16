@@ -1,7 +1,4 @@
-# Archivos de datos e hiperparámetros pesados
-data/raw/*
-data/processed/*
-!.gitkeep
+# El CSV sin comprimir pasa el límite de 100 MB de GitHub: se sube solo creditcard.csv.gz
 *.csv
 *.zip
 
