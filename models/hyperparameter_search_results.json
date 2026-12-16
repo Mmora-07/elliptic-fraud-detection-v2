@@ -1,0 +1,118 @@
+[
+  {
+    "config": {
+      "name": "cuello8_sin_dropout",
+      "lr": 0.001,
+      "epochs": 30,
+      "bottleneck_dim": 8,
+      "dropout_rate": 0.0
+    },
+    "final_train_loss": 0.12560588925229058,
+    "val_pr_auc": 0.4194175071195896,
+    "test_metrics": {
+      "threshold": 1.4473414421081543,
+      "precision": 0.4855305466237942,
+      "recall": 0.6138211382113821,
+      "f1": 0.5421903052064632,
+      "roc_auc": 0.9506188672846404,
+      "pr_auc": 0.4698133371300585,
+      "confusion_matrix": [
+        [
+          56703,
+          160
+        ],
+        [
+          95,
+          151
+        ]
+      ]
+    }
+  },
+  {
+    "config": {
+      "name": "cuello14_dropout01",
+      "lr": 0.001,
+      "epochs": 30,
+      "bottleneck_dim": 14,
+      "dropout_rate": 0.1
+    },
+    "final_train_loss": 0.25456841291962506,
+    "val_pr_auc": 0.6759738778732433,
+    "test_metrics": {
+      "threshold": 2.7570204734802246,
+      "precision": 0.6909090909090909,
+      "recall": 0.7723577235772358,
+      "f1": 0.7293666026871402,
+      "roc_auc": 0.9451889715246272,
+      "pr_auc": 0.6878036001619984,
+      "confusion_matrix": [
+        [
+          56778,
+          85
+        ],
+        [
+          56,
+          190
+        ]
+      ]
+    }
+  },
+  {
+    "config": {
+      "name": "cuello14_lr_bajo",
+      "lr": 0.0005,
+      "epochs": 30,
+      "bottleneck_dim": 14,
+      "dropout_rate": 0.1
+    },
+    "final_train_loss": 0.26234687318878835,
+    "val_pr_auc": 0.6601584730771382,
+    "test_metrics": {
+      "threshold": 2.5246450901031494,
+      "precision": 0.6478405315614618,
+      "recall": 0.7926829268292683,
+      "f1": 0.7129798903107861,
+      "roc_auc": 0.9494105001194569,
+      "pr_auc": 0.6739270696885876,
+      "confusion_matrix": [
+        [
+          56757,
+          106
+        ],
+        [
+          51,
+          195
+        ]
+      ]
+    }
+  },
+  {
+    "config": {
+      "name": "cuello20_sin_dropout",
+      "lr": 0.001,
+      "epochs": 30,
+      "bottleneck_dim": 20,
+      "dropout_rate": 0.0
+    },
+    "final_train_loss": 0.030002835669610824,
+    "val_pr_auc": 0.5876795550096893,
+    "test_metrics": {
+      "threshold": 0.6126689314842224,
+      "precision": 0.6041666666666666,
+      "recall": 0.5894308943089431,
+      "f1": 0.5967078189300411,
+      "roc_auc": 0.9544239763836888,
+      "pr_auc": 0.5981115250077154,
+      "confusion_matrix": [
+        [
+          56768,
+          95
+        ],
+        [
+          101,
+          145
+        ]
+      ]
+    }
+  }
+]
