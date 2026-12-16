@@ -31,7 +31,6 @@ class TrainConfig:
     learning_rate: float = 1e-3
     weight_decay: float = 1e-5
     epochs: int = 50
-    patience: int = 5          # épocas sin mejorar antes de parar
 
 
 @dataclass
