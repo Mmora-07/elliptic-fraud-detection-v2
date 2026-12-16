@@ -36,6 +36,10 @@ class TrainConfig:
 
 @dataclass
 class SplitConfig:
-    """Cómo se reparten los datos entre entrenamiento, validación y prueba."""
-    val_size: float = 0.15
-    test_size: float = 0.15
+    """Cómo se reparten los datos.
+
+    Las compras normales se parten en 60 % entrenamiento, 20 % validación y 20 % prueba.
+    Los fraudes no se usan para entrenar: se reparten mitad en validación y mitad en prueba.
+    """
+    normal_holdout: float = 0.4   # lo que no es entrenamiento (luego se divide en validación y prueba)
+    fraud_val_share: float = 0.5  # parte de los fraudes que va a validación
