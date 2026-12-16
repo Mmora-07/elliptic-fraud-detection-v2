@@ -3,6 +3,7 @@
 Uso (desde la raíz del proyecto):  python scripts/compare_models.py
 Necesita haber corrido antes los cuadernos 01 y 02.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import numpy as np
 import torch
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score, roc_auc_score
+from sklearn.neural_network import MLPClassifier
 
 # Permite importar src/ aunque el script se ejecute desde otra carpeta
 sys.path.append(str(Path(__file__).resolve().parents[1]))
@@ -39,23 +41,39 @@ def evaluate_autoencoder(data: dict, device: torch.device) -> dict:
     return {k: float(metrics[k]) for k in ["precision", "recall", "f1", "roc_auc", "pr_auc"]}
 
 
-def evaluate_random_forest(data: dict) -> dict:
-    """Random Forest: un modelo supervisado que sí aprende de ejemplos de fraude.
+def supervised_training_set(data: dict):
+    """Datos para los modelos supervisados, que necesitan ejemplos de fraude.
 
-    Como el entrenamiento del autoencoder no tiene fraudes, el Random Forest
-    aprende de las compras normales de entrenamiento más los datos de validación
-    (que sí traen fraudes). Es una ventaja que el autoencoder no tiene.
+    Como el entrenamiento del autoencoder no tiene fraudes, se juntan las compras
+    normales de entrenamiento con los datos de validación (que sí traen fraudes).
+    Es una ventaja que el autoencoder no tiene.
     """
     X = np.vstack([data["X_train"], data["X_val"]])
     y = np.concatenate([np.zeros(len(data["X_train"]), dtype=int), data["y_val"]])
+    return X, y
 
+
+def evaluate_supervised(model, data: dict) -> dict:
+    """Entrena un clasificador de sklearn y lo evalúa en prueba (fraude si la probabilidad pasa 0.5)."""
+    X, y = supervised_training_set(data)
+    model.fit(X, y)
+    scores = model.predict_proba(data["X_test"])[:, 1]
+    return score_predictions(data["y_test"], (scores > 0.5).astype(int), scores)
+
+
+def evaluate_random_forest(data: dict) -> dict:
+    """Random Forest: muchos árboles de decisión que votan."""
     # class_weight compensa que los fraudes son poquísimos
     forest = RandomForestClassifier(n_estimators=100, class_weight="balanced_subsample",
                                     n_jobs=-1, random_state=SEED)
-    forest.fit(X, y)
+    return evaluate_supervised(forest, data)
 
-    scores = forest.predict_proba(data["X_test"])[:, 1]
-    return score_predictions(data["y_test"], (scores > 0.5).astype(int), scores)
+
+def evaluate_neural_network(data: dict) -> dict:
+    """Red neuronal normal (sin estructura de autoencoder): recibe la compra y dice si es fraude."""
+    network = MLPClassifier(hidden_layer_sizes=(64, 32), batch_size=256, max_iter=30,
+                            early_stopping=True, random_state=SEED)
+    return evaluate_supervised(network, data)
 
 
 def print_table(results: dict) -> None:
@@ -79,8 +97,13 @@ def main():
     results = {
         "Autoencoder": evaluate_autoencoder(data, device),
         "Random Forest": evaluate_random_forest(data),
+        "Red neuronal": evaluate_neural_network(data),
     }
     print_table(results)
+
+    # Se guardan para poder citarlos en el README
+    with open(MODELS_DIR / "model_comparison.json", "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=2, ensure_ascii=False)
 
 
 if __name__ == "__main__":
