@@ -61,12 +61,16 @@ def evaluate_supervised(model, data: dict) -> dict:
     return score_predictions(data["y_test"], (scores > 0.5).astype(int), scores)
 
 
+def build_random_forest() -> RandomForestClassifier:
+    """Random Forest sin entrenar, con los ajustes usados en la comparación."""
+    # class_weight compensa que los fraudes son poquísimos
+    return RandomForestClassifier(n_estimators=100, class_weight="balanced_subsample",
+                                  n_jobs=-1, random_state=SEED)
+
+
 def evaluate_random_forest(data: dict) -> dict:
     """Random Forest: muchos árboles de decisión que votan."""
-    # class_weight compensa que los fraudes son poquísimos
-    forest = RandomForestClassifier(n_estimators=100, class_weight="balanced_subsample",
-                                    n_jobs=-1, random_state=SEED)
-    return evaluate_supervised(forest, data)
+    return evaluate_supervised(build_random_forest(), data)
 
 
 def evaluate_neural_network(data: dict) -> dict:
