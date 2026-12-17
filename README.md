@@ -49,16 +49,34 @@ comparados con dos modelos supervisados:
 
 | Modelo | Precisión | Recall | F1 | ROC-AUC | PR-AUC |
 |---|---|---|---|---|---|
-| Autoencoder | 0,741 | **0,793** | 0,766 | 0,946 | 0,709 |
+| Autoencoder | 0,744 | **0,793** | 0,768 | 0,946 | 0,707 |
 | Random Forest | **0,984** | 0,760 | **0,858** | 0,948 | 0,853 |
 | Red neuronal | 0,954 | 0,764 | 0,849 | **0,973** | **0,875** |
 
 **Cómo leerlos**
 
-- El autoencoder es el que detecta más fraudes (recall), pero genera más falsas alarmas.
-- El Random Forest y la red neuronal ganan en F1 y PR-AUC, pero **aprenden con ejemplos de fraude**
-  (usan además los datos de validación). El autoencoder no ve ningún fraude al entrenar.
+- El Random Forest y la red neuronal ganan en precisión, F1 y PR-AUC, pero **aprenden con ejemplos de fraude**
+  (usan además los 246 fraudes de validación).
 - Con tan pocos fraudes, la PR-AUC dice más que la ROC-AUC, que se ve alta aunque haya muchas falsas alarmas.
+
+**Lo que el autoencoder hace mejor** (prueba, frente al Random Forest):
+
+| | Autoencoder | Random Forest |
+|---|---|---|
+| Fraudes detectados (de 246) | **195** | 187 |
+| Fraudes que solo detecta ese modelo | **12** | 4 |
+| Falsas alarmas (de 56.863 compras normales) | 67 | **3** |
+| Fraudes etiquetados usados al entrenar | **0** | 246 |
+| Tamaño del modelo guardado | **51 KB** | 2,6 MB |
+
+- **Detecta más fraudes.** En fraude, uno que se escapa suele costar más que una alerta de más, que solo hay que revisar.
+- **No necesita fraudes etiquetados.** Solo aprende cómo es una compra normal. Los fraudes etiquetados son
+  escasos, llegan tarde y cambian con el tiempo.
+- **Puede marcar fraudes de un tipo nuevo**, porque busca compras que no se parecen a las normales, no
+  patrones de fraudes ya vistos. Un fraude tiene en mediana un error de reconstrucción unas 100 veces mayor
+  que una compra normal.
+- **Para ser justos:** detecta más fraudes en parte porque su umbral acepta más falsas alarmas. Con el mismo
+  número de falsas alarmas para los dos, el Random Forest detecta más.
 
 ### Búsqueda de hiperparámetros
 
@@ -85,6 +103,8 @@ Los cuadernos se ejecutan en orden:
 1. `notebooks/01_eda_and_preprocessing.ipynb`: explora, parte, escala y guarda los datos.
 2. `notebooks/02_autoencoder_training.ipynb`: entrena el modelo y lo guarda en `models/`.
 3. `notebooks/03_evaluation_and_threshold.ipynb`: elige el umbral y evalúa en prueba.
+4. `notebooks/04_inference_and_comparison.ipynb`: clasifica compras concretas con el autoencoder y un
+   Random Forest, los compara y deja una celda para probar compras a mano.
 
 Después se pueden correr los scripts:
 
@@ -98,7 +118,7 @@ python scripts/hyperparameter_search.py   # prueba varias configuraciones
 ```
 data/            datos originales (raw) y ya preparados (processed)
 models/          pesos (no se suben) y resultados en JSON
-notebooks/       los tres cuadernos, en orden
+notebooks/       los cuatro cuadernos, en orden
 scripts/         comparación de modelos y búsqueda de hiperparámetros
 src/config.py    rutas, semilla y parámetros
 src/data.py      carga, partición y escalado
