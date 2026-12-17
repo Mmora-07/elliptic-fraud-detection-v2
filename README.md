@@ -1,5 +1,10 @@
 # Detección de fraude en tarjetas de crédito con autoencoders
 
+Integrantes:
+- Juan Andrés Henao Arias
+- Mateo Sebastian Mora Restrepo
+- Diego Carvajal González
+- Yohan Valentin Sanchez Hernandez
 Proyecto de la materia Aprendizaje Automático. La idea es encontrar compras fraudulentas
 aprendiendo primero cómo se ve una compra normal.
 
