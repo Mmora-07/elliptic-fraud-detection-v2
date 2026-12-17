@@ -5,6 +5,7 @@ Integrantes:
 - Mateo Sebastian Mora Restrepo
 - Diego Carvajal González
 - Yohan Valentin Sanchez Hernandez
+  
 Proyecto de la materia Aprendizaje Automático. La idea es encontrar compras fraudulentas
 aprendiendo primero cómo se ve una compra normal.
 
